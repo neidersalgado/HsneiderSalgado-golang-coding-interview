@@ -52,6 +52,7 @@ func listenAndServe(port string) {
 	// REST endpoints
 	e.GET("api/states", getStatesJson)
 	e.GET("api/categories", getCategoriesJson)
+	e.GET("api/reports", getReportsJson)
 
 	// Start server
 	e.Logger.Fatal(e.Start(":" + port))

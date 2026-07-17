@@ -3,6 +3,7 @@ package app
 import (
 	"encoding/json"
 	"errors"
+	"log"
 
 	"github.com/go-resty/resty/v2"
 	"github.com/spf13/viper"
@@ -12,6 +13,8 @@ const (
 	baseUrl = "https://api.ers.usda.gov/data"
 
 	statesUri = "/arms/state"
+
+	reporsUri = "/arms/report"
 )
 
 func FetchStates() (StatesResponse, error) {
@@ -30,6 +33,27 @@ func FetchStates() (StatesResponse, error) {
 	}
 
 	return statesData, nil
+}
+
+// Create a new endpoint to list all reports from the same API’s /arms/report resource
+func FetchReports() (ReportResponse, error) {
+	resp, err := getBaseRequest().Get(reporsUri)
+	if err != nil {
+		log.Printf("error to fetch")
+		return ReportResponse{}, err
+	}
+
+	if resp.IsError() {
+		return ReportResponse{}, errors.New(resp.String())
+	}
+
+	var rd ReportResponse
+	err = json.Unmarshal(resp.Body(), &rd)
+	if err != nil {
+		return ReportResponse{}, err
+	}
+
+	return rd, nil
 }
 
 func getBaseRequest() *resty.Request {

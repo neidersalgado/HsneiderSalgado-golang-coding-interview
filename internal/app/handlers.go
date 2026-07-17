@@ -61,6 +61,20 @@ func getCategoriesJson(c echo.Context) error {
 	return c.JSON(http.StatusOK, categories)
 }
 
+func getReportsJson(c echo.Context) error {
+
+	response, err := FetchReports()
+	if err != nil {
+		return err
+	}
+
+	if err := c.Bind(response.Reports); err != nil {
+		return err
+	}
+
+	return c.JSON(http.StatusOK, response.Reports)
+}
+
 // Helpers
 
 func execTemplateFromBase(title, templateName string, p params) string {

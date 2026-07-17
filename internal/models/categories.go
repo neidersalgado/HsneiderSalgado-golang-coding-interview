@@ -6,8 +6,8 @@ import (
 
 type Category struct {
 	gorm.Model
-	ID          string `json: "id"`
-	Name        string `json: "name"`
-	Description string `json: "description"`
-	Sequence    int    `json: "sequence"`
+	//	ID          string `json:"id"`
+	Name        string `json:"name"`
+	Description string `json:"description"`
+	Sequence    int    `json:"sequence"`
 }

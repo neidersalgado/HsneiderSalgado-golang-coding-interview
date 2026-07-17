@@ -14,7 +14,7 @@ func main() {
 		panic(err)
 	}
 	// Migrate the schema
-	db.AutoMigrate(&models.State{})
+	db.AutoMigrate(&models.State{}, &models.Category{})
 
 	app.Start(db)
 }
